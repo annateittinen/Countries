@@ -12,9 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.countriesapplication.ui.CountriesHomeScreen
-import com.example.countriesapplication.ui.CountriesHomeScreenContent
 import com.example.countriesapplication.ui.theme.CountriesApplicationTheme
-import com.example.countriesapplication.utils.TestData
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -58,15 +56,5 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
 fun GreetingPreview() {
     CountriesApplicationTheme {
         Greeting("Android")
-    }
-}
-
-//@Preview //(showBackground = true)
-@PreviewLightDark
-@Composable
-fun CountriesHomeScreenPreview() {
-    CountriesApplicationTheme {
-        CountriesHomeScreenContent(
-            countries = TestData.countries,)
     }
 }

@@ -2,6 +2,7 @@ package com.example.countriesapplication.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -13,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 private val lightThemeColors = AppColor(
@@ -22,6 +24,7 @@ private val lightThemeColors = AppColor(
     onCardContainer = Color(red = 73, green = 69, blue = 79),
     textPrimary = Color(0xFF1C1B1F),
     textSecondary = Color(0xFF49454F),
+    regionHoverColor = Color.Cyan,
 )
 
 private val darkThemeColors = AppColor(
@@ -31,15 +34,24 @@ private val darkThemeColors = AppColor(
     onCardContainer = Color(red = 202, green = 196, blue = 208),
     textPrimary = Color(0xFFE6E1E5),
     textSecondary = Color(0xFFCAC4D0),
+    regionHoverColor = Color.Cyan,
 )
 
 private val themeTypography = AppTypography(
     mainTitle = TextStyle(
-        fontSize = 30.sp,
-        fontWeight = FontWeight.Normal,
+        fontSize = 21.sp,
+        fontWeight = FontWeight.Bold,
+    ),
+    regionTitle = TextStyle(
+        fontSize = 22.sp,
+        fontWeight = FontWeight.Bold
+    ),
+    regionName = TextStyle(
+        fontSize = 15.sp,
+        fontWeight = FontWeight.Bold,
     ),
     countryNameTitle = TextStyle(
-        fontSize = 20.sp,
+        fontSize = 18.sp,
         fontWeight = FontWeight.Bold,
     ),
     countryFieldValue = TextStyle(
@@ -50,6 +62,10 @@ private val themeTypography = AppTypography(
         fontSize = 15.sp,
         fontWeight = FontWeight.Bold,
     )
+)
+
+private val themeShapes = AppShape(
+    container = RoundedCornerShape(5.dp)
 )
 
 object CountriesApplicationTheme {
@@ -63,6 +79,10 @@ object CountriesApplicationTheme {
         @Composable
         get() = LocalAppTypography.current
 
+    val shape: AppShape
+        @Composable
+        get() = LocalAppShape.current
+
     @Composable
     operator fun invoke(
         isDarkTheme: Boolean = isSystemInDarkTheme(),
@@ -72,6 +92,7 @@ object CountriesApplicationTheme {
         CompositionLocalProvider(
             LocalAppColor provides themeColors,
             LocalAppTypography provides themeTypography,
+            LocalAppShape provides themeShapes,
             content = content,
         )
     }

@@ -8,8 +8,8 @@ import androidx.room.Query
 @Dao
 interface CountryDao {
 
-    @Query("SELECT * FROM countryentity")
-    suspend fun getAll(): List<CountryEntity>
+    @Query("SELECT * FROM countryentity WHERE region = :regionName")
+    suspend fun getAll(regionName: String): List<CountryEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(countries: List<CountryEntity>)

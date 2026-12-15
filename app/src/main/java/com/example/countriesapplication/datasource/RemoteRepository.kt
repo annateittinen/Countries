@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.countriesapplication.model.CountryDataState
 import com.example.countriesapplication.model.CountryModel
 import com.example.countriesapplication.network.CountryApiService
+import com.example.countriesapplication.utils.Region
 import com.example.countriesapplication.utils.toCountryModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -18,13 +19,18 @@ class RemoteRepository @Inject constructor(
     private val apiService: CountryApiService,
 ) {
     suspend fun getAll(dispatcher: CoroutineDispatcher = Dispatchers.IO,
-                       page: Int = 1): CountryDataState
+                       page: Int = 1,
+                       region: Region = Region.RegionAsia(),
+    ): CountryDataState
         = withContext(dispatcher) {
 
         try {
 
             // fetch from network
-            var responseCountries = apiService.getCountries(page)
+            //var responseCountries = apiService.getCountries(page)
+
+            var responseCountries = apiService.getCountriesByRegion(page,
+                region.name)
 
             val countries: List<CountryModel> = responseCountries.data.mapNotNull {
                 it.toCountryModel()

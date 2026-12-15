@@ -8,4 +8,10 @@ interface CountryApiService {
     suspend fun getCountries(
         @Query("page") page: Int = 1
     ): ResponseCountries
+
+    @GET("countries")
+    suspend fun getCountriesByRegion(
+        @Query("page") page: Int = 1,
+        @Query("region") region: String = ""
+    ): ResponseCountries
 }
