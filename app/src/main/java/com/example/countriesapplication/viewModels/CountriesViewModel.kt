@@ -5,8 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.countriesapplication.datasource.CountriesRepository
 import com.example.countriesapplication.model.CountryDataState
+import com.example.countriesapplication.utils.Region
+import com.example.countriesapplication.utils.Regions
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,23 +24,36 @@ class CountriesViewModel @Inject constructor(
         CountryDataState.CountryDataStateSuccess())
     val countryDataState: StateFlow<CountryDataState> = _countryDataState.asStateFlow()
 
+    private val _selectedRegion: MutableStateFlow<Region> = MutableStateFlow(Regions.allRegions[0])
+    val selectedRegion: StateFlow<Region> = _selectedRegion.asStateFlow()
+
     init {
         Log.d("test1", "CountriesViewModel init")
-        getAll()
+        getAll(_selectedRegion.value)
+    }
+
+    fun onSelectedRegion(region: Region) {
+        getAll(region)
     }
 
 
-    fun getAll(page: Int = 1) {
+    private fun getAll(
+        region: Region = Region.RegionAsia(),
+        page: Int = 1,
+               ) {
 
         viewModelScope.launch{
 
-            var countryDataState: CountryDataState = countriesRepository.getAll(page = page)
+            var countryDataState: CountryDataState = countriesRepository.getAll(
+                region,
+                page = page,)
 
             Log.d(
                 "test1",
-                "CountriesViewModel: called countriesRepository.getAll: countriesFromRepo size=${countryDataState.countries.size} items=${countryDataState.countries}"
+                "CountriesViewModel: called countriesRepository.getAll: region=$region ; countriesFromRepo size=${countryDataState.countries.size} items=${countryDataState.countries}"
             )
 
+            _selectedRegion.update { region }
             _countryDataState.update { countryDataState }
         }
     }

@@ -12,6 +12,7 @@ import com.example.countriesapplication.database.CountryDao
 import com.example.countriesapplication.database.CountryEntity
 import com.example.countriesapplication.model.CountryDataState
 import com.example.countriesapplication.model.CountryModel
+import com.example.countriesapplication.utils.Region
 import com.example.countriesapplication.utils.toCountryEntity
 import com.example.countriesapplication.utils.toCountryModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -23,11 +24,13 @@ import javax.inject.Singleton
 @Singleton
 class LocalRepository @Inject constructor(val countryDao: CountryDao) {
 
-    suspend fun getAll(dispatcher: CoroutineDispatcher = Dispatchers.IO): CountryDataState
+    suspend fun getAll(
+        region: Region,
+        dispatcher: CoroutineDispatcher = Dispatchers.IO): CountryDataState
             = withContext(dispatcher) {
 
         try {
-            val listCountryEntities: List<CountryEntity> = countryDao.getAll()
+            val listCountryEntities: List<CountryEntity> = countryDao.getAll(region.name)
             val countries: List<CountryModel> = listCountryEntities.mapNotNull {
                 it.toCountryModel()
             }
@@ -50,18 +53,18 @@ class LocalRepository @Inject constructor(val countryDao: CountryDao) {
     }
 
 
-    suspend fun saveAll(dispatcher: CoroutineDispatcher = Dispatchers.IO,
-                        countries: List<CountryModel>) : CountryDataState
+    suspend fun saveAll(countries: List<CountryModel>,
+                        dispatcher: CoroutineDispatcher = Dispatchers.IO,) : CountryDataState
         = withContext(dispatcher) {
 
             val entities: List<CountryEntity> =
-                countries.mapNotNull {
+                countries.map {
                     it.toCountryEntity()
                 }
 
             try {
                 countryDao.insertAll(entities)
-                Log.d("test1", "LocalRepository: inserted to db: $entities")
+                Log.d("test1", "LocalRepository: inserted to db: size=${entities.size} ; $entities")
 
                 return@withContext CountryDataState.CountryDataStateSuccess(countries)
             } catch (e: SQLiteException) {
